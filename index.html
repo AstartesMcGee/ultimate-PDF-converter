@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152f2b">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src blob:; frame-src blob:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A private, offline file-to-PDF workspace. Convert and combine your files in your browser.">
+  <title>Folio · Your files, in PDF</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="Folio home">
+        <svg viewBox="0 0 36 40" aria-hidden="true"><path d="M6 2h16l9 9v27H6z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 2v10h9M12 21h13M12 27h9" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+        <span>folio<span class="brand-dot">.</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="privacy-label"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 3 5v5c0 4 7 7 7 7s7-3 7-7V5zM6.5 9.5l2 2 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>On your device</span>
+        <button id="install-button" class="header-button" hidden>Install app</button>
+        <button id="help-button" class="header-button" aria-label="Open help and supported formats">Help <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">A SMALL TOOL FOR YOUR MANY FILES</p>
+        <h1 id="page-title">Make room for <span>one format.</span></h1>
+        <p class="intro-copy">Turn your documents, images, and data into PDFs.<br class="desktop-break"> Mix a batch, pick your formats, and keep it all on your device.</p>
+      </div>
+      <div class="intro-badge" aria-hidden="true"><span class="badge-small">MANY FILES</span><span class="badge-pdf">PDF</span><span class="badge-arrow">↘</span><span class="badge-small">ONE PLACE</span></div>
+    </section>
+
+    <div class="workspace-grid">
+      <div class="workspace-main">
+        <section class="card upload-card" aria-labelledby="upload-heading">
+          <div class="section-heading"><div><span class="step-number">01</span><h2 id="upload-heading">Bring your files</h2></div><span id="supported-count" class="muted tiny"></span></div>
+          <div class="mode-tabs" role="tablist" aria-label="Upload method">
+            <button id="auto-tab" role="tab" aria-selected="true" aria-controls="auto-panel" class="mode-tab active" type="button">Auto-sort a batch</button>
+            <button id="type-tab" role="tab" aria-selected="false" aria-controls="type-panel" class="mode-tab" tabindex="-1" type="button">Choose file types</button>
+          </div>
+          <div id="auto-panel" role="tabpanel" aria-labelledby="auto-tab">
+            <div id="main-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose files to automatically sort by type">
+              <span class="drop-icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 26v7h22v-7M20 26V7m-7 7 7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <strong>Different files. Same drop zone.</strong>
+              <span>Drop a mixed batch here, or <span class="text-link">browse files</span></span>
+              <small>We’ll organize them by file type automatically.</small>
+            </div>
+            <input id="mixed-input" type="file" multiple hidden>
+          </div>
+          <div id="type-panel" role="tabpanel" aria-labelledby="type-tab" hidden>
+            <p class="panel-description">Select one or more formats, then add files to their own upload areas.</p>
+            <div class="format-picker" id="format-picker">
+              <label for="format-search" class="sr-only">Search and select file types</label>
+              <div class="search-field"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="format-search" role="combobox" aria-expanded="false" aria-controls="format-options" aria-autocomplete="list" autocomplete="off" placeholder="Search a format or extension…"><button id="format-toggle" type="button" aria-label="Show file types" aria-expanded="false" tabindex="-1">⌄</button></div>
+              <div id="format-dropdown" class="format-dropdown" hidden><div id="format-options" role="listbox" aria-label="File types" aria-multiselectable="true"></div><p id="format-empty" class="format-empty" hidden>No formats match your search.</p></div>
+            </div>
+            <div id="selected-chips" class="selected-chips" aria-label="Selected formats"></div>
+            <div id="type-upload-cards" class="type-upload-cards"></div>
+            <p id="type-empty" class="type-empty">Try <button class="inline-button" data-quick-format="png" type="button">PNG</button>, <button class="inline-button" data-quick-format="docx" type="button">Word</button>, or <button class="inline-button" data-quick-format="xlsx" type="button">Excel</button> to get started.</p>
+          </div>
+          <div class="upload-footnote"><span class="small-lock" aria-hidden="true">●</span><span>Your files stay in this browser. Nothing is uploaded to a server.</span></div>
+        </section>
+
+        <section class="card queue-card" aria-labelledby="queue-heading">
+          <div class="section-heading"><div><span class="step-number">02</span><h2 id="queue-heading">Your workspace</h2><span id="file-count" class="count-badge">0</span></div><button id="clear-button" class="text-button" type="button" disabled>Clear all</button></div>
+          <div id="queue-summary" class="queue-summary" hidden></div>
+          <div id="queue-empty" class="queue-empty">
+            <div class="empty-paper" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h3>A fresh start.</h3><p>Your files will appear here, neatly grouped by type.</p>
+          </div>
+          <div id="queue-groups" class="queue-groups"></div>
+          <details id="merge-order" class="merge-order" hidden><summary>Arrange the merged PDF <span>Use the arrows to set page order</span></summary><ol id="merge-order-list"></ol></details>
+          <div id="batch-progress" class="batch-progress" hidden><div><span id="progress-label">Preparing…</span><span id="progress-count"></span></div><progress id="progress-bar" max="100" value="0" aria-label="Conversion progress"></progress><button id="cancel-button" class="text-button" type="button">Stop after this file</button></div>
+          <div id="result-banner" class="result-banner" hidden aria-live="polite"></div>
+        </section>
+      </div>
+
+      <aside class="settings-column" aria-label="PDF output settings">
+        <section class="card settings-card" aria-labelledby="settings-heading">
+          <div class="section-heading"><div><span class="step-number">03</span><h2 id="settings-heading">Make it yours</h2></div></div>
+          <form id="settings-form">
+            <fieldset class="output-fieldset"><legend>Output</legend>
+              <label class="output-option"><input type="radio" name="output" value="separate" checked><span class="custom-radio"></span><span><strong>Separate PDFs</strong><small>One per file. Download together as a ZIP.</small></span></label>
+              <label class="output-option"><input type="radio" name="output" value="merged"><span class="custom-radio"></span><span><strong>One combined PDF</strong><small>All converted pages, in your chosen order.</small></span></label>
+            </fieldset>
+            <div class="settings-divider"></div>
+            <div class="setting-row"><label for="page-size">Paper size</label><select id="page-size"><option value="a4">A4</option><option value="letter">US Letter</option></select></div>
+            <div class="setting-row"><label for="orientation">Orientation</label><select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+            <div class="setting-row"><label for="margin">Margins</label><select id="margin"><option value="24">Compact</option><option value="36" selected>Standard</option><option value="54">Spacious</option></select></div>
+            <div class="setting-row"><label for="font-size">Text size</label><select id="font-size"><option value="11">Small · 11 pt</option><option value="12" selected>Regular · 12 pt</option><option value="14">Large · 14 pt</option></select></div>
+            <div class="setting-row"><label for="image-fit">Image fit</label><select id="image-fit"><option value="contain">Fit whole image</option><option value="cover">Fill &amp; crop</option></select></div>
+            <label class="checkbox-option"><input id="include-filename" type="checkbox"><span>Add filename to pages</span></label>
+            <p class="setting-note">Page settings apply when creating new pages. Existing PDFs keep their original pages.</p>
+            <div class="settings-divider"></div>
+            <label class="field-label" for="output-name">Download name</label>
+            <input id="output-name" class="name-input" type="text" value="folio-converted" maxlength="100" autocomplete="off">
+          </form>
+          <button id="convert-button" class="primary-button" type="button" disabled><span>Convert to PDF</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button>
+          <button id="download-batch" class="download-batch" type="button" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Download ZIP</span></button>
+          <p id="action-note" class="action-note">Add a few files to get started.</p>
+        </section>
+        <section class="offline-card" aria-labelledby="offline-heading"><span class="offline-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8m-4-4v4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><div><h3 id="offline-heading">A little independence.</h3><p id="offline-status" aria-live="polite">Checking offline availability…</p><span id="offline-status-pill" class="offline-status-pill">Local processing</span></div></section>
+        <p class="fidelity-note">Some formats are rebuilt into readable pages. <button id="formats-help-button" class="inline-button" type="button">See format support</button> for layout details.</p>
+      </aside>
+    </div>
+    <footer class="site-footer"><span>folio. <span class="footer-separator">/</span> Made for your files, and your peace of mind.</span><span>No account. No file uploads. No internet needed.</span></footer>
+  </main>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><div><p class="eyebrow">THE FIELD GUIDE</p><h2 id="help-title">A few things to know.</h2></div><button id="close-help" class="icon-button close-dialog" type="button" aria-label="Close help">×</button></div><div class="dialog-content"><h3>Entirely on your device</h3><p>Files are processed in memory. Clearing the workspace or closing this tab discards them. Download the PDFs you want to keep. Your selected formats and page preferences are saved locally; your file contents are not.</p><h3>Offline, two ways</h3><p>On GitHub Pages, wait for the <strong>Ready for offline use</strong> status, then revisit this same address without a connection. You can also keep the downloaded app folder and open <strong>index.html</strong> directly. Keep its bundled files together.</p><h3>Choose, sort, convert</h3><p>Drop a mixed batch to sort it automatically, or search for several formats and upload files into their individual areas. A mismatched file is sorted into its actual format. Use separate PDFs for a ZIP of results, or combine them into one PDF and arrange their order.</p><h3>What to expect</h3><p><strong>Direct</strong> preserves images or existing PDF pages. <strong>Reflow</strong> rebuilds text and tables into readable PDF pages. <strong>Text only</strong> extracts content without recreating the original design. Unsupported formats need a desktop export first.</p><p>Conversion quality depends on the source. Complex layouts, equations, charts, animation, macros, and embedded media may not survive reflow or text extraction. Scan the result before relying on it. Text outside the built-in PDF font may be rendered as an image and needs a matching font installed on your device.</p><div class="support-table-wrap"><table class="support-table"><caption>Format support</caption><thead><tr><th scope="col">Format</th><th scope="col">Conversion</th><th scope="col">Notes</th></tr></thead><tbody id="support-table-body"></tbody></table></div><h3>Large files</h3><p>The workspace accepts up to <strong>200 files</strong>, with a <strong>64 MiB limit per file</strong>. Files are converted one at a time. Large documents and images can use considerable memory; reduce your batch if the browser struggles. Password-protected documents must be unlocked before conversion.</p></div></dialog>
+  <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title"><div class="dialog-heading"><h2 id="preview-title">PDF preview</h2><button id="close-preview" class="icon-button" type="button" aria-label="Close preview">×</button></div><p class="preview-tip">If your browser cannot display this preview, download the PDF to open it.</p><iframe id="preview-frame" title="Converted PDF preview"></iframe></dialog>
+  <noscript><div class="noscript">Folio needs JavaScript to convert files locally. Enable JavaScript in your browser and reload this page.</div></noscript>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="vendor/pako.min.js"></script>
+  <script src="vendor/UTIF.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/converters.js"></script>
+  <script src="js/offline.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
