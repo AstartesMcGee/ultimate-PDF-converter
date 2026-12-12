@@ -1,0 +1,83 @@
+[
+  {
+    "name": "utif",
+    "version": "3.1.0",
+    "file": "UTIF.js",
+    "url": "https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js",
+    "license": "licenses/utif.txt",
+    "sha256": "e3e76115f49571e39624c3316a76b3c4c5b2c5ca518dfec4b66a9f7af8c6d059",
+    "bytes": 58271
+  },
+  {
+    "name": "jspdf",
+    "version": "4.2.1",
+    "file": "jspdf.umd.min.js",
+    "url": "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js",
+    "license": "licenses/jspdf.txt",
+    "sha256": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54",
+    "bytes": 420165
+  },
+  {
+    "name": "jszip",
+    "version": "3.10.1",
+    "file": "jszip.min.js",
+    "url": "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js",
+    "license": "licenses/jszip.txt",
+    "sha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e",
+    "bytes": 97630
+  },
+  {
+    "name": "mammoth",
+    "version": "1.13.1",
+    "file": "mammoth.browser.min.js",
+    "url": "https://cdn.jsdelivr.net/npm/mammoth@1.13.1/mammoth.browser.min.js",
+    "license": "licenses/mammoth.txt",
+    "sha256": "766d130ab1feed41391ca340ac880f04452688d435d696859b9e2f5c8bbbc10e",
+    "bytes": 405200
+  },
+  {
+    "name": "marked",
+    "version": "17.0.5",
+    "file": "marked.umd.js",
+    "url": "https://cdn.jsdelivr.net/npm/marked@17.0.5/lib/marked.umd.js",
+    "license": "licenses/marked.txt",
+    "sha256": "0db7abc826b5ac76f6ed11951ae34074ba50438ce6ea8d52889203779e5cbbad",
+    "bytes": 42540
+  },
+  {
+    "name": "pako",
+    "version": "1.0.11",
+    "file": "pako.min.js",
+    "url": "https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako.min.js",
+    "license": "licenses/pako.txt",
+    "sha256": "29cfa0542b9864b6640cfdcc8f15b184db6431b532db2702a3ce97e5f2a7fc1c",
+    "bytes": 45988
+  },
+  {
+    "name": "pdf-lib",
+    "version": "1.17.1",
+    "file": "pdf-lib.min.js",
+    "url": "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+    "license": "licenses/pdf-lib.txt",
+    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
+    "bytes": 525099
+  },
+  {
+    "name": "dompurify",
+    "version": "3.5.1",
+    "file": "purify.min.js",
+    "url": "https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js",
+    "license": "licenses/dompurify.txt",
+    "sha256": "a13be6d8a4a810f42894a3112b219d642e403146100afee22d923a0ae9476d64",
+    "bytes": 31296
+  },
+  {
+    "name": "SheetJS Community Edition",
+    "version": "0.20.3",
+    "file": "xlsx.full.min.js",
+    "url": "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",
+    "license": "licenses/xlsx.txt",
+    "sha256": "cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41",
+    "bytes": 951904
+  }
+]
