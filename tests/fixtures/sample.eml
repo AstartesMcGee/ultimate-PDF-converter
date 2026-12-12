@@ -1,0 +1,10 @@
+From: sender@example.test
+To: reader@example.test
+Subject: Local email report
+Date: Fri, 11 Dec 2026 12:00:00 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+EMAIL_START_SENTINEL
+This message stays local.
+EMAIL_END_SENTINEL

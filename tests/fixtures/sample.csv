@@ -1,0 +1,5 @@
+﻿Name,Description,Amount
+Alice,"first line
+second line",12.50
+Bob,"quoted ""value""",99
+CSV_END_SENTINEL,"a,b,c",3

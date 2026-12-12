@@ -1,0 +1,9 @@
+Unicode rendering
+Café déjà vu — naïve façade
+Ελληνικά: δοκιμή
+Русский: Привет мир
+中文：你好，世界
+日本語：こんにちは
+العربية: مرحبا
+Emoji: 🚀 ⚡ ✅
+UNICODE_END_SENTINEL
